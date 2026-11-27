@@ -2,6 +2,15 @@
 # Al iniciar (o reanudar/compactar) la sesion: lo que YA se sabe, en pocas lineas, para no gastar tokens descubriendolo.
 # Todo lo que imprime este script lo lee Claude como contexto. Mantenerlo corto.
 cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null || exit 0
+# Sesion con varios repositorios (la carpeta de trabajo los contiene): usar el primero que tenga CLAUDE.md
+if [ ! -f CLAUDE.md ] && ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  for d in */; do
+    if [ -d "$d.git" ] && [ -f "${d}CLAUDE.md" ]; then
+      echo "[ahorro] Repositorios en la carpeta: $(for r in */; do [ -d "$r.git" ] && printf '%s ' "${r%/}"; done)"
+      cd "$d" || exit 0; break
+    fi
+  done
+fi
 echo "[ahorro] Contexto inicial (plugin ahorro):"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   rama=$(git branch --show-current 2>/dev/null)
