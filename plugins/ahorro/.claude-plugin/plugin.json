@@ -1,0 +1,5 @@
+{
+  "name": "ahorro",
+  "version": "1.0.0",
+  "description": "Vigilante de tokens para Claude Code: contexto inicial compacto, recordatorio breve en cada petición, aviso cuando la conversación crece y skills para trabajar con menos tokens."
+}

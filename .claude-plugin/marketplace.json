@@ -1,0 +1,11 @@
+{
+  "name": "ahorro",
+  "owner": { "name": "claude-ahorro" },
+  "plugins": [
+    {
+      "name": "ahorro",
+      "source": "./plugins/ahorro",
+      "description": "Vigilante de tokens: contexto inicial compacto, recordatorio breve en cada petición, aviso de conversación larga y skills de ahorro."
+    }
+  ]
+}
